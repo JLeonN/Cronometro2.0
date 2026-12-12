@@ -72,20 +72,21 @@
             <SelectorIdioma />
           </q-item-section>
         </q-item>
-        <q-separator v-if="opcionesPrivacidadRequeridas" />
-        <q-item v-if="opcionesPrivacidadRequeridas" clickable @click="abrirOpcionesPrivacidad">
-          <q-item-section avatar>
-            <q-icon name="privacy_tip" />
-          </q-item-section>
-          <q-item-section>{{ $t('configuracion.privacidad') }}</q-item-section>
-        </q-item>
         <q-separator />
-        <q-item clickable tag="a" target="_blank" rel="noopener noreferrer" :href="urlPoliticaPrivacidad">
-          <q-item-section avatar>
-            <q-icon name="policy" />
-          </q-item-section>
-          <q-item-section>{{ $t('configuracion.politicaPrivacidad') }}</q-item-section>
-        </q-item>
+        <q-expansion-item icon="shield" :label="$t('configuracion.menuPrivacidad')" :content-inset-level="0.4">
+          <q-item v-if="esAndroid && opcionesPrivacidadRequeridas" clickable @click="abrirOpcionesPrivacidad">
+            <q-item-section avatar>
+              <q-icon name="privacy_tip" />
+            </q-item-section>
+            <q-item-section>{{ $t('configuracion.privacidad') }}</q-item-section>
+          </q-item>
+          <q-item clickable tag="a" target="_blank" rel="noopener noreferrer" :href="urlPoliticaPrivacidad">
+            <q-item-section avatar>
+              <q-icon name="policy" />
+            </q-item-section>
+            <q-item-section>{{ $t('configuracion.politicaPrivacidad') }}</q-item-section>
+          </q-item>
+        </q-expansion-item>
       </q-list>
     </q-drawer>
 
@@ -152,6 +153,7 @@
 
 <script setup>
 import { ref, onMounted, watch } from 'vue'
+import { Capacitor } from '@capacitor/core'
 import { useRouter } from 'vue-router'
 import { useIdiomaStore } from 'src/stores/storeIdioma'
 import SelectorIdioma from 'src/components/Idiomas/SelectorIdioma.vue'
@@ -164,6 +166,7 @@ import {
 } from 'src/components/Actualizacion/ServicioActualizacionApp'
 
 const router = useRouter()
+const esAndroid = Capacitor.getPlatform() === 'android'
 const urlPoliticaPrivacidad = 'https://jleonn.github.io/Cronometro2.0/public/PoliticaPrivacidad.html'
 const bannerPublicidad = ref(null)
 const idiomaStore = useIdiomaStore()
@@ -301,6 +304,9 @@ watch(
 }
 .drawer-personalizado .q-separator {
   background: rgba(255, 255, 255, 0.18);
+}
+.drawer-personalizado .q-expansion-item__toggle-icon {
+  color: var(--color-texto-blanco);
 }
 .drawer-personalizado .icono-idioma-drawer {
   color: var(--color-azul-claro);

@@ -13,6 +13,7 @@ export default {
   // Settings drawer
   configuracion: {
     titulo: 'Settings',
+    menuPrivacidad: 'Privacy',
     privacidad: 'Privacy options',
     politicaPrivacidad: 'Privacy policy',
     idioma: {

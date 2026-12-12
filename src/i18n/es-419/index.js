@@ -13,6 +13,7 @@ export default {
   // Drawer de configuración
   configuracion: {
     titulo: 'Configuración',
+    menuPrivacidad: 'Privacidad',
     privacidad: 'Opciones de privacidad',
     politicaPrivacidad: 'Política de privacidad',
     idioma: {
