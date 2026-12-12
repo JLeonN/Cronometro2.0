@@ -1,5 +1,6 @@
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob'
 import { ADMOB_IDS, ES_PRODUCCION } from '../constants/admob'
+import { iniciarPublicidad } from './ServicioConsentimiento'
 
 class AdMobRewardedInterstitialService {
   constructor() {
@@ -7,10 +8,15 @@ class AdMobRewardedInterstitialService {
     this.anuncioCargando = false
   }
 
+  invalidarAnuncio() {
+    this.anuncioListo = false
+  }
+
   /**
    * Prepara el anuncio Rewarded Interstitial
    */
   async prepararAnuncio() {
+    if (!(await iniciarPublicidad())) return
     if (this.anuncioCargando || this.anuncioListo) {
       console.log('⏳ Anuncio ya está cargando o listo')
       return
@@ -40,6 +46,7 @@ class AdMobRewardedInterstitialService {
    * @returns {Promise<boolean>} true si se mostró correctamente
    */
   async mostrarAnuncio() {
+    if (!(await iniciarPublicidad())) return false
     if (!this.anuncioListo) {
       console.log('⚠️ Anuncio no está listo. Preparando...')
       await this.prepararAnuncio()

@@ -13,6 +13,7 @@ export default {
   // Settings drawer
   configuracion: {
     titulo: 'Settings',
+    privacidad: 'Privacy options',
     idioma: {
       titulo: 'Language',
       descripcion: 'Select the application language',

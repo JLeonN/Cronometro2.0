@@ -9,19 +9,14 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { AdMob, BannerAdSize, BannerAdPosition } from '@capacitor-community/admob'
 import { ADMOB_IDS, BANNER_CONFIG, ES_PRODUCCION } from '../constants/admob'
+import { iniciarPublicidad } from './ServicioConsentimiento'
 
 const bannerVisible = ref(false)
 
 // Inicializar AdMob al montar el componente
 onMounted(async () => {
   try {
-    await AdMob.initialize({
-      requestTrackingAuthorization: true,
-      testingDevices: ES_PRODUCCION ? [] : ['YOUR_DEVICE_ID'],
-      initializeForTesting: !ES_PRODUCCION,
-    })
-
-    console.log('✅ AdMob inicializado correctamente')
+    if (!(await iniciarPublicidad())) return
 
     // Mostrar el banner
     await mostrarBanner()
@@ -78,6 +73,13 @@ async function ocultarBanner() {
     console.error('❌ Error al ocultar banner:', error)
   }
 }
+
+async function actualizarBanner() {
+  await ocultarBanner()
+  if (await iniciarPublicidad()) await mostrarBanner()
+}
+
+defineExpose({ actualizarBanner })
 
 // Limpiar al desmontar
 onUnmounted(async () => {

@@ -72,6 +72,13 @@
             <SelectorIdioma />
           </q-item-section>
         </q-item>
+        <q-separator v-if="opcionesPrivacidadRequeridas" />
+        <q-item v-if="opcionesPrivacidadRequeridas" clickable @click="abrirOpcionesPrivacidad">
+          <q-item-section avatar>
+            <q-icon name="privacy_tip" />
+          </q-item-section>
+          <q-item-section>{{ $t('configuracion.privacidad') }}</q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
@@ -132,7 +139,7 @@
     </q-dialog>
 
     <!-- Banner de AdMob -->
-    <AdMobBanner />
+    <AdMobBanner ref="bannerPublicidad" />
   </q-layout>
 </template>
 
@@ -142,12 +149,15 @@ import { useRouter } from 'vue-router'
 import { useIdiomaStore } from 'src/stores/storeIdioma'
 import SelectorIdioma from 'src/components/Idiomas/SelectorIdioma.vue'
 import AdMobBanner from 'src/AdMob/AdMobBanner.vue'
+import adMobRewardedInterstitialService from 'src/AdMob/AdMobRewardedInterstitial'
+import { mostrarOpcionesPrivacidad, opcionesPrivacidadRequeridas } from 'src/AdMob/ServicioConsentimiento'
 import {
   abrirActualizacionEnTienda,
   obtenerEstadoActualizacion,
 } from 'src/components/Actualizacion/ServicioActualizacionApp'
 
 const router = useRouter()
+const bannerPublicidad = ref(null)
 const idiomaStore = useIdiomaStore()
 const drawerIzquierdoAbierto = ref(false)
 const hayActualizacionDisponible = ref(false)
@@ -164,6 +174,13 @@ function alternarDrawerIzquierdo() {
 function irAListasGuardadas() {
   drawerIzquierdoAbierto.value = false
   router.push('/listas')
+}
+
+async function abrirOpcionesPrivacidad() {
+  drawerIzquierdoAbierto.value = false
+  adMobRewardedInterstitialService.invalidarAnuncio()
+  await mostrarOpcionesPrivacidad()
+  await bannerPublicidad.value?.actualizarBanner()
 }
 
 async function verificarActualizacion() {
