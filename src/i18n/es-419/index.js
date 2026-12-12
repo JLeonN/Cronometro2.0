@@ -14,6 +14,7 @@ export default {
   configuracion: {
     titulo: 'Configuración',
     privacidad: 'Opciones de privacidad',
+    politicaPrivacidad: 'Política de privacidad',
     idioma: {
       titulo: 'Idioma',
       descripcion: 'Selecciona el idioma de la aplicación',

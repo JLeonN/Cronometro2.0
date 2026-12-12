@@ -79,6 +79,13 @@
           </q-item-section>
           <q-item-section>{{ $t('configuracion.privacidad') }}</q-item-section>
         </q-item>
+        <q-separator />
+        <q-item clickable tag="a" target="_blank" rel="noopener noreferrer" :href="urlPoliticaPrivacidad">
+          <q-item-section avatar>
+            <q-icon name="policy" />
+          </q-item-section>
+          <q-item-section>{{ $t('configuracion.politicaPrivacidad') }}</q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
@@ -157,6 +164,7 @@ import {
 } from 'src/components/Actualizacion/ServicioActualizacionApp'
 
 const router = useRouter()
+const urlPoliticaPrivacidad = 'https://jleonn.github.io/Cronometro2.0/public/PoliticaPrivacidad.html'
 const bannerPublicidad = ref(null)
 const idiomaStore = useIdiomaStore()
 const drawerIzquierdoAbierto = ref(false)
