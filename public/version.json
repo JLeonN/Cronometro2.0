@@ -1,35 +1,23 @@
 {
-  "versionDisponible": "2.1.6",
+  "versionDisponible": "2.1.7",
   "urlPlayStore": "https://play.google.com/store/apps/details?id=com.yojorge.Nombredemiproyecto",
   "mostrarActualizacion": true,
   "cambios": {
     "es-419": [
       {
-        "apartado": "Cronómetro",
+        "apartado": "Privacidad",
         "novedades": [
-          "El cronómetro aprovecha mejor la pantalla: ya no queda un espacio vacío sobre el anuncio.",
-          "Puedes desplazarte hasta el final de las marcas, formularios y listas sin que el anuncio oculte su contenido."
-        ]
-      },
-      {
-        "apartado": "Compatibilidad",
-        "novedades": [
-          "La app ahora requiere Android 7.0 o una versión posterior."
+          "Consulta la política de privacidad desde el nuevo menú de privacidad.",
+          "Puedes administrar tus preferencias de anuncios cuando corresponda."
         ]
       }
     ],
     "en-US": [
       {
-        "apartado": "Stopwatch",
+        "apartado": "Privacy",
         "novedades": [
-          "The stopwatch makes better use of the screen, with no empty space above the ad.",
-          "You can scroll to the end of laps, forms, and lists without the ad hiding their content."
-        ]
-      },
-      {
-        "apartado": "Compatibility",
-        "novedades": [
-          "The app now requires Android 7.0 or later."
+          "Read the privacy policy from the new privacy menu.",
+          "Manage your ad preferences when applicable."
         ]
       }
     ]

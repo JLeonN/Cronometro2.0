@@ -1,5 +1,5 @@
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob'
-import { ADMOB_IDS, ES_PRODUCCION } from '../constants/admob'
+import { ADMOB_IDS, ES_PRODUCCION } from '../components/Configuracion/ConfiguracionPublicidad'
 import { iniciarPublicidad } from './ServicioConsentimiento'
 
 class AdMobRewardedInterstitialService {

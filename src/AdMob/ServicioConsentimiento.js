@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { AdMob } from '@capacitor-community/admob'
-import { ES_PRODUCCION } from '../constants/admob'
+import { ES_PRODUCCION } from '../components/Configuracion/ConfiguracionPublicidad'
 
 export const opcionesPrivacidadRequeridas = ref(false)
 let puedeSolicitarAnuncios = false

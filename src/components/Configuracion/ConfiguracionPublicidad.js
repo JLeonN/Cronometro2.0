@@ -2,11 +2,9 @@
 // CONFIGURACIÓN DE ADMOB
 // ============================================
 
-/**
- * ⚠️ IMPORTANTE: Cambiar esto a true cuando subas a producción
- * Para pruebas, dejalo en false
- */
-export const ES_PRODUCCION = true
+// Activar solo para pruebas; dejar en false para publicar.
+export const esModoPruebaPublicidad = false
+export const ES_PRODUCCION = !esModoPruebaPublicidad
 
 // ============================================
 // IDs DE PRUEBA (Google AdMob)

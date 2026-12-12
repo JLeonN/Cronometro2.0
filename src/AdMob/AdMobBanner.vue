@@ -8,7 +8,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { AdMob, BannerAdSize, BannerAdPosition } from '@capacitor-community/admob'
-import { ADMOB_IDS, BANNER_CONFIG, ES_PRODUCCION } from '../constants/admob'
+import { ADMOB_IDS, BANNER_CONFIG, ES_PRODUCCION } from '../components/Configuracion/ConfiguracionPublicidad'
 import { iniciarPublicidad } from './ServicioConsentimiento'
 
 const bannerVisible = ref(false)
